@@ -22,6 +22,7 @@ body {
     color: var(--cream);
     font-family: Arial, sans-serif;
 }
+.container { width: min(1160px, 90%); margin: 0 auto; }
 
 /* HEADER — MATCHES HOMEPAGE */
 header {
@@ -30,7 +31,6 @@ header {
     position: relative;
     z-index: 10;
 }
-.container { width: min(1160px, 90%); margin: 0 auto; }
 .navbar {
     min-height: 82px;
     display: flex;
@@ -72,7 +72,7 @@ nav a:hover, nav a.active { color: var(--khaki); }
     cursor: pointer;
 }
 
-/* HERO — SAME MILITARY GRADIENT AS HOMEPAGE */
+/* HERO — HOMEPAGE-STYLE CINEMATIC EFFECT */
 .hero {
     min-height: 430px;
     display: flex;
@@ -92,7 +92,32 @@ nav a:hover, nav a.active { color: var(--khaki); }
     );
     pointer-events: none;
 }
-.hero-inner { position: relative; z-index: 1; padding: 75px 0; }
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 75% 45%, rgba(196,181,139,.12), transparent 48%);
+    pointer-events: none;
+}
+.scan-line {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(196,181,139,.8), transparent);
+    box-shadow: 0 0 18px rgba(196,181,139,.45);
+    animation: scanDown 7s linear infinite;
+    pointer-events: none;
+}
+@keyframes scanDown {
+    from { transform: translateY(0); opacity: 0; }
+    8% { opacity: .8; }
+    92% { opacity: .8; }
+    to { transform: translateY(430px); opacity: 0; }
+}
+.hero-inner { position: relative; z-index: 2; padding: 75px 0; }
 .eyebrow {
     color: var(--khaki);
     text-transform: uppercase;
@@ -150,6 +175,8 @@ nav a:hover, nav a.active { color: var(--khaki); }
     box-shadow: 0 14px 32px rgba(0,0,0,.24);
     text-decoration: none;
     isolation: isolate;
+    transform: translateY(0);
+    transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
 }
 .gallery-item img {
     display: block;
@@ -157,7 +184,7 @@ nav a:hover, nav a.active { color: var(--khaki); }
     height: 100%;
     object-fit: cover;
     object-position: center;
-    transition: transform .55s ease, filter .4s ease;
+    transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .45s ease;
 }
 .gallery-item::after {
     content: "";
@@ -175,6 +202,7 @@ nav a:hover, nav a.active { color: var(--khaki); }
 .gallery-item:hover {
     border-color: var(--khaki);
     box-shadow: 0 20px 40px rgba(0,0,0,.38);
+    transform: translateY(-6px);
 }
 .gallery-item:hover img {
     transform: scale(1.07);
@@ -208,6 +236,17 @@ nav a:hover, nav a.active { color: var(--khaki); }
     color: #aeb5a6;
     font-size: 12px;
     line-height: 1.8;
+}
+
+/* SCROLL REVEAL — SAME EFFECT USED ON THE OTHER PAGES */
+.reveal-effect {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal-effect.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* FOOTER — MATCHES HOMEPAGE */
@@ -251,7 +290,7 @@ footer {
     text-transform: uppercase;
 }
 .footer-copy, .footer-links a, .footer-values {
-    color: #b8c0d2;
+    color: #b8c0b2;
     font-size: 13px;
     line-height: 1.9;
 }
@@ -264,7 +303,7 @@ footer {
     align-self: start;
     margin-top: 115px;
     text-align: right;
-    color: #9da8bf;
+    color: #9da896;
     font-size: 12px;
     line-height: 1.8;
     min-width: 0;
@@ -300,6 +339,12 @@ footer {
     .hero { min-height: 370px; }
     .hero-inner { padding: 60px 0; }
     .section { padding: 65px 0 75px; }
+    @keyframes scanDown {
+        from { transform: translateY(0); opacity: 0; }
+        8% { opacity: .8; }
+        92% { opacity: .8; }
+        to { transform: translateY(370px); opacity: 0; }
+    }
 }
 @media (max-width: 600px) {
     .gallery-grid { grid-template-columns: 1fr; gap: 19px; margin-top: 30px; }
@@ -307,6 +352,15 @@ footer {
     .footer-row { grid-template-columns: 1fr; gap: 27px; }
     footer { padding-top: 45px; }
     .footer-copyright { grid-column: auto; margin-top: 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal-effect { opacity: 1; transform: none; }
 }
 </style>
 </head>
@@ -323,7 +377,7 @@ footer {
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="about.html">About Him</a>
+            <a href="about.html">About Us</a>
             <a href="content.html">Education &amp; Military Service</a>
             <a href="gallery.html" class="active">Gallery</a>
             <a href="contact.html">Contact</a>
@@ -333,6 +387,7 @@ footer {
 
 <main>
     <section class="hero">
+        <div class="scan-line" aria-hidden="true"></div>
         <div class="container hero-inner">
             <p class="eyebrow">★ Memories &amp; Milestones ★</p>
             <h1>A Life of <span>Service.</span><br>A Legacy of Memories.</h1>
@@ -362,8 +417,8 @@ footer {
                     <span class="gallery-caption"><small>03 / Personal Life</small>Life Beyond Service</span>
                 </a>
 
-                <a class="gallery-item" href="pingat.png" rel="noopener noreferrer">
-                    <img src="pingat.png" alt="Mountain landscape" loading="lazy">
+                <a class="gallery-item" href="pingat.png" target="_blank" rel="noopener noreferrer">
+                    <img src="pingat.png" alt="Award and recognition" loading="lazy">
                     <span class="gallery-caption"><small>04 / Experiences</small>Challenges &amp; Experiences</span>
                 </a>
 
@@ -377,8 +432,55 @@ footer {
                     <span class="gallery-caption"><small>06 / Milestones</small>Memories Through Time</span>
                 </a>
             </div>
+
+            <div class="gallery-note">
+                A collection of personal memories and milestones from Atan Ghani's life and years of service.
+            </div>
+        </div>
     </section>
 </main>
+
+<script src="script.js"></script>
+<script>
+/* Scroll reveal for the gallery, matching the other pages */
+document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll(
+        ".hero-inner > *, .section .container > *, .gallery-item, footer .footer-row > div"
+    );
+
+    targets.forEach((item, index) => {
+        item.classList.add("reveal-effect");
+        item.style.transitionDelay = `${(index % 4) * 90}ms`;
+    });
+
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        targets.forEach(item => item.classList.add("is-visible"));
+    } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        targets.forEach(item => revealObserver.observe(item));
+    }
+
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("header nav");
+    if (menuButton && nav) {
+        menuButton.addEventListener("click", () => {
+            const isOpen = nav.classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
+});
 </script>
 </body>
 </html>
