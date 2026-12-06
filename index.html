@@ -317,9 +317,297 @@ footer {
     }
 }
 
+
+/* ===== CINEMATIC MILITARY EFFECTS (NO FALLING PARTICLES) ===== */
+
+/* Slow radar rings and a sweeping beam in the hero background */
+.hero::after {
+    content: "";
+    position: absolute;
+    width: min(54vw, 650px);
+    aspect-ratio: 1;
+    right: -8%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: .62;
+    background:
+        repeating-radial-gradient(circle,
+            transparent 0 54px,
+            rgba(196,181,139,.13) 55px 56px,
+            transparent 57px 105px),
+        conic-gradient(from 0deg,
+            transparent 0deg 292deg,
+            rgba(196,181,139,.02) 300deg,
+            rgba(196,181,139,.24) 330deg,
+            transparent 360deg);
+    -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+    mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+    animation: radarSweep 24s linear infinite;
+}
+@keyframes radarSweep {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+}
+
+/* A soft moving light passes across the hero, like a cinematic light sweep */
+.hero .hero-inner::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -45%;
+    width: 22%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(232,224,195,.055), transparent);
+    transform: skewX(-18deg);
+    animation: lightSweep 9s ease-in-out infinite;
+}
+@keyframes lightSweep {
+    0%, 58% { left: -45%; opacity: 0; }
+    68% { opacity: 1; }
+    88%, 100% { left: 125%; opacity: 0; }
+}
+
+/* Animated thin scan line — subtle, not a heavy glitch effect */
+.hero {
+    isolation: isolate;
+}
+.hero .scan-line {
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    top: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(201,185,142,.25), transparent);
+    box-shadow: 0 0 14px rgba(201,185,142,.12);
+    animation: scanDown 12s linear infinite;
+}
+@keyframes scanDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    8% { opacity: .7; }
+    92% { opacity: .5; }
+    to { transform: translateY(650px); opacity: 0; }
+}
+
+/* Entrance animation for the existing hero copy */
+.hero-inner > * {
+    animation: heroEntrance .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-inner > *:nth-child(1) { animation-delay: .08s; }
+.hero-inner > *:nth-child(2) { animation-delay: .2s; }
+.hero-inner > *:nth-child(3) { animation-delay: .32s; }
+.hero-inner > *:nth-child(4) { animation-delay: .44s; }
+@keyframes heroEntrance {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button light streak on hover */
+.btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+.btn::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -60%;
+    bottom: -60%;
+    left: -55%;
+    width: 32%;
+    transform: rotate(22deg);
+    background: rgba(255,255,255,.18);
+    transition: left .65s ease;
+}
+.btn:hover::after { left: 130%; }
+
+/* Gentle portrait movement and image glow */
+.photo {
+    transition: transform .65s ease, box-shadow .65s ease, filter .65s ease;
+}
+.photo:hover {
+    transform: translateY(-7px) scale(1.015);
+    box-shadow: 12px 19px 0 #303c2b, 0 0 28px rgba(196,181,139,.13);
+    filter: saturate(1.06);
+}
+
+/* Existing cards get a refined military-panel hover */
+.card {
+    position: relative;
+}
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    pointer-events: none;
+    transition: border-color .35s ease, inset .35s ease;
+}
+.card:hover::after {
+    inset: 7px;
+    border-color: rgba(196,181,139,.32);
+}
+
+/* Scroll reveal is enabled by JavaScript; content remains visible without JS */
+.reveal-effect {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal-effect.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero::after, .hero .hero-inner::after, .hero .scan-line,
+    .hero-inner > *, .reveal-effect {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+@media (max-width: 768px) {
+    .hero::after { width: 90vw; right: -38%; opacity: .36; }
+    .hero .hero-inner::after { display: none; }
+}
+
+
+/* ===== RADAR EFFECT: ONLY THE THREE FEATURE CARDS ===== */
+/* This targets only the three cards inside .grid3.
+   The hero/banner radar and every other box remain untouched. */
+.grid3 > .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.grid3 > .card::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    width: 155%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: .48;
+    background:
+        repeating-radial-gradient(circle,
+            transparent 0 32px,
+            rgba(196,181,139,.17) 33px 34px,
+            transparent 35px 66px),
+        conic-gradient(from 0deg,
+            transparent 0deg 300deg,
+            rgba(196,181,139,.015) 307deg,
+            rgba(196,181,139,.22) 337deg,
+            transparent 360deg);
+    -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 76%);
+    mask-image: radial-gradient(circle, #000 18%, transparent 76%);
+    animation: featureCardRadar 22s linear infinite;
+    transition: opacity .35s ease;
+}
+
+.grid3 > .card:hover::before {
+    opacity: .82;
+}
+
+.grid3 > .card .card-body {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes featureCardRadar {
+    from { rotate: 0deg; }
+    to   { rotate: 360deg; }
+}
+
+@media (max-width: 650px) {
+    .grid3 > .card::before {
+        width: 190%;
+        opacity: .34;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grid3 > .card::before {
+        animation: none;
+    }
+}
+
+
+
+/* ===== PERSONALIZED MILITARY WELCOME / ACCESS SCREEN ===== */
+body.access-locked { overflow: hidden; }
+.access-screen[hidden] { display: none !important; }
+.access-screen {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  padding: 24px; overflow-y: auto;
+  background: radial-gradient(circle at 80% 20%, rgba(82,99,67,.35), transparent 35%),
+              linear-gradient(135deg, rgba(10,16,11,.98), rgba(30,45,31,.98));
+}
+.access-screen::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22;
+  background-image: linear-gradient(rgba(196,181,139,.12) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(196,181,139,.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+.access-panel {
+  position: relative; width: min(100%, 480px); padding: 42px clamp(24px, 6vw, 48px);
+  border: 1px solid rgba(196,181,139,.55); border-top: 4px solid var(--khaki);
+  border-radius: 8px; background: rgba(17,24,17,.94);
+  box-shadow: 0 25px 80px rgba(0,0,0,.55), inset 0 0 35px rgba(82,99,67,.10);
+  text-align: center;
+}
+.access-emblem { width: 66px; height: 66px; margin: 0 auto 18px; display:grid; place-items:center;
+  border: 1px solid var(--khaki); border-radius: 50%; color: var(--khaki); font-size: 25px;
+  box-shadow: 0 0 24px rgba(196,181,139,.14); }
+.access-kicker { color: var(--khaki); font-size: 11px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; }
+.access-panel h2 { margin: 12px 0 8px; color: #fff; font: bold clamp(25px,5vw,34px) Georgia,serif; letter-spacing: 1px; }
+.access-description { color: #c4cbbb; font-size: 14px; line-height: 1.7; margin: 0 0 25px; }
+.access-field { display:block; text-align:left; margin: 17px 0; }
+.access-field span { display:block; margin-bottom:8px; color:var(--khaki); font-size:11px; font-weight:bold; letter-spacing:1.5px; text-transform:uppercase; }
+.access-field input { width:100%; padding:14px 15px; color:var(--cream); background:#202b21; border:1px solid #526343; border-radius:4px; outline:none; font-size:15px; }
+.access-field input:focus { border-color:var(--khaki); box-shadow:0 0 0 3px rgba(196,181,139,.12); }
+.access-submit { width:100%; margin:12px 0 0; cursor:pointer; }
+.access-error { min-height:20px; margin:12px 0 0; color:#e6a49a; font-size:13px; }
+.access-note { margin:18px 0 0; color:#8f9a89; font-size:11px; line-height:1.6; }
+.access-screen.is-leaving { animation: accessFade .55s ease forwards; }
+@keyframes accessFade { to { opacity:0; visibility:hidden; } }
+.personal-greeting { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 25px; }
+.greeting-chip { display:inline-flex; align-items:center; gap:9px; padding:10px 14px; color:var(--cream); background:rgba(17,24,17,.78); border:1px solid rgba(196,181,139,.5); border-radius:4px; font-size:13px; letter-spacing:1px; }
+.greeting-chip strong { color:var(--khaki); }
+.greeting-clock { color:#c5c9b9; font-size:12px; letter-spacing:1px; }
+.change-user { margin-left:auto; padding:9px 12px; color:var(--khaki); background:transparent; border:1px solid rgba(196,181,139,.55); border-radius:3px; cursor:pointer; font-size:11px; letter-spacing:1px; }
+.change-user:hover { color:var(--dark); background:var(--khaki); }
+@media (max-width:600px) { .access-panel { padding-top:34px; padding-bottom:34px; } .change-user { margin-left:0; } }
+@media (prefers-reduced-motion:reduce) { .access-screen.is-leaving { animation:none; } }
+
 </style>
 </head>
-<body>
+<body class="access-locked">
+
+<div class="access-screen" id="accessScreen" hidden role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+  <form class="access-panel" id="accessForm">
+    <div class="access-emblem" aria-hidden="true">★</div>
+    <p class="access-kicker">Malaysian Armed Forces · A.G Profile</p>
+    <h2 id="accessTitle">VISITOR IDENTIFICATION</h2>
+    <p class="access-description">Welcome to the personal profile of Atan Ghani. Enter your name to access the homepage.</p>
+    <label class="access-field"><span>Username</span><input id="visitorName" name="username" type="text" placeholder="Enter your name" autocomplete="name" maxlength="30" required></label>
+    <button class="btn access-submit" type="submit">AUTHORISE ACCESS&nbsp; ↗</button>
+    <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
+    <p class="access-note">PERSONAL PROFILE PORTAL · VISITOR CHECK-IN</p>
+  </form>
+</div>
+
 <header>
 <div class="container navbar">
 <a class="who" href="index.html">
@@ -339,7 +627,13 @@ footer {
 
 <main>
 <section class="hero">
+<div class="scan-line" aria-hidden="true"></div>
 <div class="container hero-inner">
+        <div class="personal-greeting" id="personalGreeting" hidden>
+          <span class="greeting-chip">★ <span>HI, <strong id="greetingName">GUEST</strong>!</span></span>
+          <span class="greeting-clock" id="liveClock" aria-live="off"></span>
+          <button class="change-user" id="changeUser" type="button">CHANGE USER ↗</button>
+        </div>
 <p class="eyebrow">★ MALAYSIAN ARMED FORCES ★</p>
 <h1>ATAN <span>GHANI.</span></h1>
 <p class="lead">A Life of Service.</p>
@@ -421,15 +715,15 @@ footer {
             <div>
                 <h3 class="footer-heading">The Home Address</h3>
                 <p class="footer-copy">TAMAN SRI BANGAU JALAN BANGAU, SARAWAK.</p>
-                <p class="footer-copy">013-359 3345</p>
-                <p class="footer-copy">atanghani75@gmail.com</p>
+                <p class="footer-copy">0160 12-345 678</p>
+                <p class="footer-copy">atanghani75_@gmail.com</p>
             </div>
 
             <div>
                 <h3 class="footer-heading">Quick Links</h3>
                 <div class="footer-links">
                     <a href="index.html">Home</a>
-                    <a href="about.html">About Atan Ghani</a>
+                    <a href="about.html">About Him</a>
 	            <a href="education.html">Education & Military Service</a>
                     <a href="gallery.html">Gallery</a>
 		    <a href="contact.html">Contact</a>
@@ -455,5 +749,119 @@ footer {
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+/* Subtle scroll reveal for the existing sections */
+document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll(
+        ".fact, .section .container > div, .section .container > h2, .card, footer .footer-row > div"
+    );
+
+    targets.forEach((item, index) => {
+        item.classList.add("reveal-effect");
+        item.style.transitionDelay = `${(index % 4) * 90}ms`;
+    });
+
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        targets.forEach(item => item.classList.add("is-visible"));
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    targets.forEach(item => revealObserver.observe(item));
+});
+</script>
+
+
+<script>
+/* One-time visitor check-in for this browser tab session. */
+document.addEventListener('DOMContentLoaded', () => {
+  const gate = document.getElementById('accessScreen');
+  const form = document.getElementById('accessForm');
+  const nameInput = document.getElementById('visitorName');
+  const error = document.getElementById('accessError');
+  const greeting = document.getElementById('personalGreeting');
+  const greetingName = document.getElementById('greetingName');
+  const clock = document.getElementById('liveClock');
+  const changeUser = document.getElementById('changeUser');
+
+  function updateClock() {
+    if (!clock) return;
+    clock.textContent = new Intl.DateTimeFormat('en-MY', {
+      weekday: 'short', day: '2-digit', month: 'short',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    }).format(new Date());
+  }
+
+  function showGreeting(name) {
+    greetingName.textContent = name.trim().replace(/\s+/g, ' ').toUpperCase();
+    greeting.hidden = false;
+    updateClock();
+  }
+
+  function openAccessScreen() {
+    gate.hidden = false;
+    gate.classList.remove('is-leaving');
+    document.body.classList.add('access-locked');
+    window.setTimeout(() => nameInput.focus(), 50);
+  }
+
+  function closeAccessScreen() {
+    document.body.classList.remove('access-locked');
+    gate.classList.add('is-leaving');
+    window.setTimeout(() => {
+      gate.hidden = true;
+      gate.classList.remove('is-leaving');
+    }, 560);
+  }
+
+  // A saved name means the visitor has already checked in during this tab session.
+  const savedName = sessionStorage.getItem('agVisitorName');
+  if (savedName) {
+    showGreeting(savedName);
+    gate.hidden = true;
+    document.body.classList.remove('access-locked');
+  } else {
+    openAccessScreen();
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const username = nameInput.value.trim();
+
+    if (!username) {
+      error.textContent = 'Please enter your name to continue.';
+      nameInput.focus();
+      return;
+    }
+
+    sessionStorage.setItem('agVisitorName', username);
+    error.textContent = '';
+    showGreeting(username);
+    closeAccessScreen();
+  });
+
+  changeUser.addEventListener('click', () => {
+    sessionStorage.removeItem('agVisitorName');
+    greeting.hidden = true;
+    form.reset();
+    error.textContent = '';
+    openAccessScreen();
+  });
+
+  updateClock();
+  window.setInterval(updateClock, 1000);
+});
+</script>
+
 </body>
 </html>
