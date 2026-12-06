@@ -780,9 +780,8 @@ footer {
                         customised with your own contact setup later.
                     </p>
 
-                    <!-- Demo form only: connect a form service/backend to receive messages. -->
-                    <form class="contact-form" action="#" method="post"
-                          onsubmit="event.preventDefault(); alert('This is a sample form. Connect it to an email service or backend to receive messages.');">
+                    <!-- Formspree contact form: replace YOUR_FORM_ID with your actual Form ID. -->
+                    <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
                         <div class="form-group">
                             <label for="full-name">Full Name</label>
                             <input type="text" id="full-name" name="name"
@@ -809,8 +808,8 @@ footer {
 
                         <button class="contact-submit" type="submit">Send Message&nbsp; ↗</button>
                         <p class="form-note">
-                            This is currently a front-end sample form. It will not send or store
-                            messages until connected to a form service or website backend.
+                            Your message will be sent through our contact form. Please make sure
+                            your email address is correct so we can get back to you.
                         </p>
                     </form>
                 </section>
